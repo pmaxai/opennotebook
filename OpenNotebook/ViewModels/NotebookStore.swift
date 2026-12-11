@@ -85,9 +85,13 @@ final class NotebookStore {
         canvasRevision += 1
     }
 
-    func selectNote(id: UUID) {
+    func selectNote(id: UUID, saveCurrent: Bool = true) {
         guard id != selectedNoteID else { return }
-        flushSave()
+        if saveCurrent {
+            flushSave()
+        } else {
+            saveTask?.cancel()
+        }
         selectedBlockID = nil
         pendingPhotoRect = nil
 
@@ -98,8 +102,8 @@ final class NotebookStore {
         }
     }
 
-    func returnToActiveNote() {
-        selectNote(id: activeNoteID)
+    func returnToActiveNote(saveCurrent: Bool = true) {
+        selectNote(id: activeNoteID, saveCurrent: saveCurrent)
     }
 
     // MARK: - Canvas Updates
@@ -374,10 +378,13 @@ final class NotebookStore {
 
     func deleteNote(id: UUID) {
         guard id != activeNoteID else { return }
+        if selectedNoteID == id {
+            saveTask?.cancel()
+        }
         try? repository.deleteNote(id: id)
         notes = (try? repository.loadIndex()) ?? notes.filter { $0.id != id }
         if selectedNoteID == id {
-            returnToActiveNote()
+            returnToActiveNote(saveCurrent: false)
         }
     }
 
