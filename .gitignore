@@ -1,0 +1,21 @@
+# Xcode / macOS
+.DS_Store
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Secrets / Signing
+*.p8
+*.p12
+*.mobileprovision
+ExportOptions.plist
+
+# SwiftPM
+.swiftpm/
+.build/
