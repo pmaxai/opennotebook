@@ -54,7 +54,7 @@ In GitHub, navigate to **`pmaxai/opennotebook` → Settings → Secrets and vari
 ### 3.1 Continuous Integration (`.github/workflows/ci.yml`)
 - **Triggers:** Every Pull Request and every push to `main`.
 - **Steps:**
-  1. Checkout repository on `macos-15`.
+  1. Checkout repository on `macos-latest`.
   2. Install `xcodegen` via Homebrew and run `xcodegen generate`.
   3. Build app and run all unit tests on iOS Simulator (`xcodebuild test`).
 - **Signing required:** None (Simulator build).
