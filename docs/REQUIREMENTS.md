@@ -1,6 +1,6 @@
 # OpenNotebook — Product Requirements Document (PRD)
 
-**Status:** Draft v1.0 (Pending Product Owner Sign-Off)  
+**Status:** Approved v1.0  
 **Last Updated:** 2026-12-11  
 **Target Release:** v1.0 (TestFlight)  
 **Repository:** `pmaxai/opennotebook`
@@ -236,13 +236,11 @@ To ship a fast, reliable TestFlight v1, the following are explicitly deferred to
 
 ---
 
-## 8. Open Product Owner Inputs
+## 8. App Configuration & Delivery Metadata
 
-Before triggering the first TestFlight upload, Engineering needs the following from the Product Owner:
-
-| Item | Value / Status | Where Used |
+| Item | Confirmed Value / Status | Where Used |
 | --- | --- | --- |
-| **Bundle Identifier** | *Pending PO input* (e.g., `com.pmaxai.opennotebook`) | `project.yml`, `Info.plist`, TestFlight CI |
-| **App Display Name** | *Pending PO confirmation* (default: `OpenNotebook`) | Home Screen icon label |
-| **App Icon** | *Engineering can generate a clean v1 vector/PNG icon or use PO asset* | `Assets.xcassets/AppIcon.appiconset` |
-| **GitHub Actions Secrets** | *PO to configure in GitHub Repo Settings* | See [docs/TESTFLIGHT_SETUP.md](TESTFLIGHT_SETUP.md) |
+| **Bundle Identifier** | `com.antalyse.notebook` | `project.yml`, `Info.plist`, TestFlight CI |
+| **App Display Name** | `FlexibleNotebook` | Home Screen icon label (`CFBundleDisplayName`) |
+| **App Icon** | Generated clean v1 icon (can be swapped anytime by PO) | `Assets.xcassets/AppIcon.appiconset` |
+| **GitHub Actions Secrets** | Configured (`APPLE_TEAM_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_API_KEY_ID`, `APP_STORE_CONNECT_API_KEY_P8`) | See [docs/TESTFLIGHT_SETUP.md](TESTFLIGHT_SETUP.md) |
