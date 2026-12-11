@@ -20,7 +20,7 @@ jobs:
   test:
     name: Run Unit Tests
     if: ${{ !inputs.skip_tests }}
-    runs-on: macos-15
+    runs-on: macos-latest
 
     steps:
       - name: Checkout
@@ -65,7 +65,7 @@ jobs:
     name: Archive & Upload to TestFlight
     needs: [test]
     if: ${{ always() && (needs.test.result == 'success' || needs.test.result == 'skipped') }}
-    runs-on: macos-15
+    runs-on: macos-latest
 
     steps:
       - name: Checkout

@@ -219,7 +219,7 @@ opennotebook/
 
 Because development takes place in a Linux workspace and compilation runs on GitHub Actions macOS runners:
 1. **XcodeGen (`project.yml`)** is the single source of truth for the `.xcodeproj`, eliminating broken hand-edited `.pbxproj` files.
-2. **Every Pull Request** automatically triggers `.github/workflows/ci.yml` on `macos-15` (Apple Silicon), which:
+2. **Every Pull Request** automatically triggers `.github/workflows/ci.yml` on `macos-latest` (Apple Silicon), which:
    - Generates `OpenNotebook.xcodeproj` via `xcodegen generate`
    - Compiles the app for iOS Simulator (`xcodebuild build-for-testing`)
    - Executes all `XCTest` unit tests on an iPhone/iPad Simulator (`xcodebuild test`)
